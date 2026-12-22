@@ -23,7 +23,7 @@ The installer is unsigned. This app is not an antivirus product or a backup syst
 
 ## Build
 
-Requirements: Windows x64, .NET 8 SDK, Git and NSIS 3 Unicode.
+Requirements: Windows x64, .NET 10 SDK, Git and NSIS 3 Unicode.
 
 ```powershell
 ./scripts/Build-Release.ps1
@@ -31,7 +31,7 @@ Requirements: Windows x64, .NET 8 SDK, Git and NSIS 3 Unicode.
 
 The script runs update-response tests and Windows Shell copy integration tests, publishes the self-contained app and creates Setup, its checksum and a source ZIP under `artifacts/`. The application-version source is `src/Transporter.csproj`.
 
-For tests only, run `test-windows.cmd`. Update tests also work on Linux/macOS with .NET 8:
+For tests only, run `test-windows.cmd`. Update tests also work on Linux/macOS with .NET 10:
 
 ```sh
 dotnet run --project tests/updates/Transporter.UpdateTests.csproj -c Release

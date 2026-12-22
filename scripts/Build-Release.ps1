@@ -21,8 +21,16 @@ New-Item -ItemType Directory -Force artifacts | Out-Null
 $compiler = Get-Command makensis.exe -ErrorAction SilentlyContinue
 $nsis = if ($compiler) { $compiler.Source } else { Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe' }
 if (-not (Test-Path -LiteralPath $nsis)) { throw 'Install NSIS 3 Unicode before building Setup.' }
-& $nsis "/DAPP_VERSION=$version" installer/Transporter.nsi
-if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
+if (-not (Test-Path -LiteralPath 'release/win-x64/Transporter.exe')) { throw 'Published application is missing.' }
+# Compile from the script folder explicitly; NSIS versions differ in how they
+# infer the working directory when given a path with forward slashes.
+Push-Location installer
+try {
+    & $nsis "/DAPP_VERSION=$version" 'Transporter.nsi'
+    if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
+} finally {
+    Pop-Location
+}
 
 $setup = Join-Path 'artifacts' "Transporter-$version-Setup.exe"
 $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $setup).Hash.ToLowerInvariant()

@@ -2,6 +2,7 @@
 
 ## 0.5.0
 
+- Target .NET 10 LTS for maintained runtime updates.
 - Add a user-initiated Check for updates button backed only by feraszen/Transporter GitHub Releases.
 - Keep downloading and installing under the user's control.
 - Add simulated GitHub response tests and a Windows build/release workflow.

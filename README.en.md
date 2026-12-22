@@ -37,7 +37,7 @@ Keep Windows Security enabled and scan untrusted files before opening them. Tran
 
 ## Build and validation
 
-Use .NET 8 SDK and `build-windows.cmd` to publish the self-contained Windows x64 application. Use NSIS 3 Unicode and `scripts/Build-Release.ps1` on Windows to run both test suites and build Setup. The release version comes from `src/Transporter.csproj`. Native integration tests are in `tests`; run `test-windows.cmd` on Windows with the SDK installed.
+Use .NET 10 SDK and `build-windows.cmd` to publish the self-contained Windows x64 application. Use NSIS 3 Unicode and `scripts/Build-Release.ps1` on Windows to run both test suites and build Setup. The release version comes from `src/Transporter.csproj`. Native integration tests are in `tests`; run `test-windows.cmd` on Windows with the SDK installed.
 
 The application and installer can be built on Linux, but Windows UI, shortcut creation, native copy behavior and phone transfers need Windows and physical devices to validate. This release is not digitally signed and has not undergone an independent security audit or malware scan. Start with nonessential test files and retain backups.
 
