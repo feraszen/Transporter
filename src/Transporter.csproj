@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>assets/Transporter.ico</ApplicationIcon>
+    <AssemblyName>Transporter</AssemblyName>
+    <Version>0.5.0</Version>
+    <Product>Transporter</Product>
+    <Description>Local USB file transfer for Windows</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/Transporter.png" LogicalName="Transporter.Icon.png" />
+  </ItemGroup>
+</Project>

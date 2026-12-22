@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../src/BatchCopy.cs" Link="BatchCopy.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Remove="updates/**" />
+    <Compile Include="../src/LocalPathSafety.cs" Link="LocalPathSafety.cs" />
+    <Compile Include="../src/InteropSecurity.cs" Link="InteropSecurity.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+/release/
+/artifacts/
+*.exe
+*.zip
+*.sha256
+*.user
+.vs/
+.DS_Store
+/installer/verification.txt
