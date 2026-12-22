@@ -2,12 +2,19 @@ Unicode true
 !include "MUI2.nsh"
 !include "x64.nsh"
 
+!ifndef APP_ROOT
+  !define APP_ROOT ".."
+!endif
+
 !ifndef APP_VERSION
   !error "Pass APP_VERSION using scripts/Build-Release.ps1."
 !endif
+!ifndef RUNTIME_LICENSE_DIR
+  !define RUNTIME_LICENSE_DIR "licenses"
+!endif
 
 Name "Transporter"
-OutFile "../artifacts/Transporter-${APP_VERSION}-Setup.exe"
+OutFile "${APP_ROOT}\artifacts\Transporter-${APP_VERSION}-Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\Transporter"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
@@ -21,8 +28,8 @@ VIAddVersionKey "FileVersion" "${APP_VERSION}.0"
 VIAddVersionKey "ProductVersion" "${APP_VERSION}"
 VIAddVersionKey "LegalCopyright" "Transporter"
 
-!define MUI_ICON "../src/assets/Transporter.ico"
-!define MUI_UNICON "../src/assets/Transporter.ico"
+!define MUI_ICON "${APP_ROOT}\src\assets\Transporter.ico"
+!define MUI_UNICON "${APP_ROOT}\src\assets\Transporter.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Install Transporter"
 !define MUI_WELCOMEPAGE_TEXT "This will install Transporter for your account and create shortcuts on your desktop and Start menu.$\r$\n$\r$\nClose Transporter before continuing.$\r$\n$\r$\nNo account, administrator access or internet connection is required."
@@ -59,13 +66,13 @@ Section "Transporter" SEC_MAIN
   SetOutPath "$INSTDIR"
   SetOverwrite on
   ClearErrors
-  File "../release/win-x64/Transporter.exe"
+  File "${APP_ROOT}\release\win-x64\Transporter.exe"
   IfErrors install_error
-  File /oname=README.md "../README.en.md"
-  File /oname=Transporter-3D.ico "../src/assets/Transporter.ico"
-  File /oname=SECURITY.md "../docs/security-review.en.md"
+  File /oname=README.md "${APP_ROOT}\README.en.md"
+  File /oname=Transporter-3D.ico "${APP_ROOT}\src\assets\Transporter.ico"
+  File /oname=SECURITY.md "${APP_ROOT}\docs\security-review.en.md"
   SetOutPath "$INSTDIR\licenses"
-  File "licenses/*"
+  File "${RUNTIME_LICENSE_DIR}\*"
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   ClearErrors

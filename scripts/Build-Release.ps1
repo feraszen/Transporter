@@ -3,6 +3,7 @@ param([string]$ExpectedTag = '')
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 Set-Location (Split-Path $PSScriptRoot -Parent)
+$projectRoot = (Get-Location).Path
 
 [xml]$project = Get-Content -LiteralPath 'src/Transporter.csproj'
 $version = [string]$project.Project.PropertyGroup.Version
@@ -18,6 +19,17 @@ dotnet publish src/Transporter.csproj -c Release -r win-x64 --self-contained tru
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o release/win-x64
 if ($LASTEXITCODE -ne 0) { throw 'Application publish failed.' }
 New-Item -ItemType Directory -Force artifacts | Out-Null
+# Ship notices from the exact runtime bundled by this SDK, including future patches.
+$framework = [string]$project.Project.PropertyGroup.TargetFramework
+$runtime = Get-Content -LiteralPath "src/bin/Release/$framework/win-x64/Transporter.runtimeconfig.json" | ConvertFrom-Json
+$coreVersion = ($runtime.runtimeOptions.includedFrameworks | Where-Object name -eq 'Microsoft.NETCore.App').version
+$desktopVersion = ($runtime.runtimeOptions.includedFrameworks | Where-Object name -eq 'Microsoft.WindowsDesktop.App').version
+$cacheLine = dotnet nuget locals global-packages --list --force-english-output
+$cache = ($cacheLine | Select-Object -Last 1) -replace '^global-packages:\s*', ''
+$notices = New-Item -ItemType Directory -Force artifacts/runtime-licenses
+Copy-Item -LiteralPath "$cache/microsoft.netcore.app.runtime.win-x64/$coreVersion/LICENSE.TXT" "$($notices.FullName)/dotnet-LICENSE.TXT"
+Copy-Item -LiteralPath "$cache/microsoft.netcore.app.runtime.win-x64/$coreVersion/THIRD-PARTY-NOTICES.TXT" "$($notices.FullName)/dotnet-THIRD-PARTY-NOTICES.TXT"
+Copy-Item -LiteralPath "$cache/microsoft.windowsdesktop.app.runtime.win-x64/$desktopVersion/LICENSE" "$($notices.FullName)/windowsdesktop-LICENSE.txt"
 $compiler = Get-Command makensis.exe -ErrorAction SilentlyContinue
 $nsis = if ($compiler) { $compiler.Source } else { Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe' }
 if (-not (Test-Path -LiteralPath $nsis)) { throw 'Install NSIS 3 Unicode before building Setup.' }
@@ -26,7 +38,7 @@ if (-not (Test-Path -LiteralPath 'release/win-x64/Transporter.exe')) { throw 'Pu
 # infer the working directory when given a path with forward slashes.
 Push-Location installer
 try {
-    & $nsis "/DAPP_VERSION=$version" 'Transporter.nsi'
+    & $nsis "/DAPP_ROOT=$projectRoot" "/DAPP_VERSION=$version" "/DRUNTIME_LICENSE_DIR=$($notices.FullName)" 'Transporter.nsi'
     if ($LASTEXITCODE -ne 0) { throw 'Installer build failed.' }
 } finally {
     Pop-Location

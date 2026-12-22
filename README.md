@@ -39,4 +39,4 @@ dotnet run --project tests/updates/Transporter.UpdateTests.csproj -c Release
 
 See [release instructions](docs/RELEASING.md) to publish future updates. A matching version tag such as `v0.5.1` publishes a GitHub Release after Windows tests and packaging succeed. Binaries belong in Releases, not Git history.
 
-No project-wide reuse license has been selected. Bundled runtime notices are preserved in `installer/licenses/`.
+No project-wide reuse license has been selected. The release build copies license notices from the exact .NET runtime it bundles; reference notices are in `installer/licenses/`.
